@@ -15,6 +15,11 @@ services:
       context: .
       dockerfile: Dockerfile
       target: ui
+      args:
+        # Server URL for API requests (set at build time)
+        # For cloud deployments, set to your server's public URL
+        # Example: VITE_SERVER_URL=https://api.example.com docker compose up --build
+        VITE_SERVER_URL: ${VITE_SERVER_URL:-http://localhost:3008}
     container_name: automaker-ui
     restart: unless-stopped
     ports:
